@@ -1,0 +1,15 @@
+name: Verify
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          echo CROSS_WORKFLOW_ARTIFACT > artifact.txt
+          set +e
+          gh attestation verify artifact.txt --repo zhouych65/supply-attestation-lab --signer-workflow zhouych65/supply-attestation-lab/.github/workflows/reusable-attest.yml; echo CORRECT_SIGNER_EXIT=$?
+          gh attestation verify artifact.txt --repo zhouych65/supply-attestation-lab --signer-workflow zhouych65/supply-attestation-lab/.github/workflows/build.yml; echo CALLER_SIGNER_EXIT=$?
